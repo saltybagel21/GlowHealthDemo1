@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #faf8f5;
+  --color-warm: #f2ede5;
+  --color-sand: #ebe2d2;
+  --color-olive: #5c5d3f;
+  --color-olive-hover: #4a4b32;
+  --color-sage: #7a8472;
+  --color-bronze: #9b7c5e;
+  --color-terracotta: #b8826a;
+  --color-charcoal: #2a2826;
+  --color-muted: #6b6862;
+  --color-taupe: #d9cfbe;
+
+  --font-serif: var(--font-cormorant), Georgia, serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-cream);
+  color: var(--color-charcoal);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: var(--color-bronze);
+  color: var(--color-cream);
+}
+
+/* Subtle film-grain noise overlay — gives sections warmth without competing */
+.grain {
+  position: relative;
+  isolation: isolate;
+}
+.grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.5;
+  z-index: 0;
+  background-image: url("data:image/svg+xml;utf8,<svg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.6  0 0 0 0 0.5  0 0 0 0 0.37  0 0 0 0.18 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  mix-blend-mode: multiply;
+}
+.grain > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Warm gradient wash — used behind hero / mobile sections */
+.warm-wash {
+  background:
+    radial-gradient(ellipse at 20% 10%, rgba(155, 124, 94, 0.10), transparent 55%),
+    radial-gradient(ellipse at 90% 80%, rgba(122, 132, 114, 0.08), transparent 60%),
+    var(--color-cream);
+}
+
+/* Hairline divider with bronze tint */
+.hairline {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-taupe), transparent);
+}
+
+/* Modal animation */
+@keyframes modal-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes modal-slide-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.modal-backdrop {
+  animation: modal-fade-in 200ms ease-out forwards;
+}
+.modal-panel {
+  animation: modal-slide-up 320ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
